@@ -1,4 +1,4 @@
-const BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
+const BASE = process.env.NEXT_PUBLIC_API_BASE || "/api/backend";
 
 async function apiGet<T>(path: string): Promise<T> {
   const r = await fetch(`${BASE}${path}`);

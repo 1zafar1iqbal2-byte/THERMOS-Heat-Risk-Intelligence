@@ -1,11 +1,11 @@
 """Application configuration loaded from environment variables."""
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 
-_env_path = Path(__file__).resolve().parent.parent / ".env"
-load_dotenv(_env_path)
+# Reads local .env in development; on Vercel the platform injects
+# environment variables directly, so load_dotenv() is a no-op there.
+load_dotenv()
 
 
 def _split_csv(v: str) -> list[str]:
