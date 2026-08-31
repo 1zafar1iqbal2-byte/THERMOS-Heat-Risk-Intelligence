@@ -6,9 +6,9 @@ risk_class = Low / Moderate / High / Extreme (by thresholds)
 
 The LLM is never the source of numerical truth: all scores come from here.
 """
-from backend.app.config import settings
-from backend.app.schemas.observation import ObservationNormalized
-from backend.app.schemas.risk import RiskDriver, RiskDrivers
+from app.config import settings
+from app.schemas.observation import ObservationNormalized
+from app.schemas.risk import RiskDriver, RiskDrivers
 
 NORM_RANGES = {
     "heat_index": (27.0, 54.0),

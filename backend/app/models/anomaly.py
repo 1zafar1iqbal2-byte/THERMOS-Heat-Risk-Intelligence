@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, Float, String, DateTime, ForeignKey, Text
 
-from backend.app.database import Base, utcnow
+from app.database import Base, utcnow
 
 
 class Anomaly(Base):

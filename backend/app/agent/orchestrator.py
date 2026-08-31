@@ -15,11 +15,11 @@ import logging
 from openai import AsyncOpenAI
 from sqlalchemy.orm import Session
 
-from backend.app.agent.tools import TOOL_SPECS, call_tool
-from backend.app.config import settings
-from backend.app.integrations.fortyguard import get_environment as fg_env
-from backend.app.models import AgentRun, Location
-from backend.app.risk.scorer import safest_window
+from app.agent.tools import TOOL_SPECS, call_tool
+from app.config import settings
+from app.integrations.fortyguard import get_environment as fg_env
+from app.models import AgentRun, Location
+from app.risk.scorer import safest_window
 
 logger = logging.getLogger(__name__)
 

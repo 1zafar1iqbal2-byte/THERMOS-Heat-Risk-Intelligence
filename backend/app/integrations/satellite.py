@@ -12,8 +12,8 @@ import logging
 
 import httpx
 
-from backend.app.config import settings
-from backend.app.integrations.fortyguard import (
+from app.config import settings
+from app.integrations.fortyguard import (
     FortyGuardError,
     _post,
     _poll,

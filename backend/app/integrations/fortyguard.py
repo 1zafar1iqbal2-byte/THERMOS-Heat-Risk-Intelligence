@@ -19,8 +19,8 @@ from typing import Any
 
 import httpx
 
-from backend.app.config import settings
-from backend.app.schemas.observation import HourlySeries, ObservationNormalized
+from app.config import settings
+from app.schemas.observation import HourlySeries, ObservationNormalized
 
 logger = logging.getLogger(__name__)
 

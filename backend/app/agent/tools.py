@@ -19,19 +19,19 @@ from datetime import timedelta
 
 from sqlalchemy.orm import Session
 
-from backend.app.database import utcnow
-from backend.app.integrations.fortyguard import (
+from app.database import utcnow
+from app.integrations.fortyguard import (
     FortyGuardError,
     get_environment as fg_env,
     get_heatmap as fg_heat,
     parse_env_result,
 )
-from backend.app.integrations.satellite import get_satellite_context, get_street_context_status
-from backend.app.analysis.correlation import compute_correlations
-from backend.app.analysis.anomaly import detect_anomaly
-from backend.app.models import Location, Observation, RiskAssessment, Scenario, Anomaly
-from backend.app.risk.scorer import score as compute_risk
-from backend.app.scenario.simulator import simulate
+from app.integrations.satellite import get_satellite_context, get_street_context_status
+from app.analysis.correlation import compute_correlations
+from app.analysis.anomaly import detect_anomaly
+from app.models import Location, Observation, RiskAssessment, Scenario, Anomaly
+from app.risk.scorer import score as compute_risk
+from app.scenario.simulator import simulate
 
 OBS_CACHE_MINUTES = 2
 

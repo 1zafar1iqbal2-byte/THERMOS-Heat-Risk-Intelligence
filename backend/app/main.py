@@ -17,31 +17,31 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from sqlalchemy.orm import Session
 
-from backend.app.agent.orchestrator import run_agent
-from backend.app.config import settings
-from backend.app.database import SessionLocal, get_db, init_db, utcnow
-from backend.app.integrations.fortyguard import (
+from app.agent.orchestrator import run_agent
+from app.config import settings
+from app.database import SessionLocal, get_db, init_db, utcnow
+from app.integrations.fortyguard import (
     FortyGuardError,
     get_environment as fg_env,
     get_heatmap as fg_heat,
     parse_env_result,
 )
-from backend.app.models import Location, Observation, RiskAssessment, Scenario, Anomaly
-from backend.app.risk.scorer import (
+from app.models import Location, Observation, RiskAssessment, Scenario, Anomaly
+from app.risk.scorer import (
     EXCEED_HEAT_INDEX,
     EXCEED_WET_BULB,
     NORM_RANGES,
     score as compute_risk,
 )
-from backend.app.scenario.simulator import list_scenario_types, simulate
-from backend.app.analysis.correlation import compute_correlations
-from backend.app.analysis.anomaly import detect_anomaly as run_anomaly_detection
-from backend.app.integrations.satellite import get_satellite_context, get_street_context_status
-from backend.app.schemas.agent import AgentQuery, AgentResponse
-from backend.app.schemas.location import LocationCreate, LocationRead
-from backend.app.schemas.observation import ObservationRead
-from backend.app.schemas.risk import RiskAssessmentRead, RiskDrivers
-from backend.app.schemas.scenario import ScenarioCreate, ScenarioRead
+from app.scenario.simulator import list_scenario_types, simulate
+from app.analysis.correlation import compute_correlations
+from app.analysis.anomaly import detect_anomaly as run_anomaly_detection
+from app.integrations.satellite import get_satellite_context, get_street_context_status
+from app.schemas.agent import AgentQuery, AgentResponse
+from app.schemas.location import LocationCreate, LocationRead
+from app.schemas.observation import ObservationRead
+from app.schemas.risk import RiskAssessmentRead, RiskDrivers
+from app.schemas.scenario import ScenarioCreate, ScenarioRead
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

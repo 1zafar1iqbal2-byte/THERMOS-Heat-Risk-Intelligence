@@ -18,7 +18,7 @@ def utcnow():
 
 
 def init_db():
-    from backend.app import models  # noqa: F401
+    from app import models  # noqa: F401
     Base.metadata.create_all(bind=engine)
 
 

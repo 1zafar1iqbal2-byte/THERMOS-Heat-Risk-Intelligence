@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from backend.app.schemas.observation import ObservationNormalized
+from app.schemas.observation import ObservationNormalized
 
 
 def _mean(xs: list[float]) -> float:

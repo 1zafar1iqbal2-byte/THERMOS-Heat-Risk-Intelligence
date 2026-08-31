@@ -6,8 +6,8 @@ Scenario types:
   - alternate_site: compare against another monitored location (alt_obs supplied by caller)
   - cooling_strategy: energy-framed cooling change with estimated energy impact (Track 02)
 """
-from backend.app.risk.scorer import peak_in_window, score_vector
-from backend.app.schemas.observation import ObservationNormalized
+from app.risk.scorer import peak_in_window, score_vector
+from app.schemas.observation import ObservationNormalized
 
 DEFAULTS = {
     "shift_window": {"start_hour": 6, "end_hour": 10},

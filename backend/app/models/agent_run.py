@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime, Text
 
-from backend.app.database import Base, utcnow
+from app.database import Base, utcnow
 
 
 class AgentRun(Base):
