@@ -5,7 +5,11 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DB_PATH = Path(__file__).resolve().parent.parent / "thermos.db"
+import os
+from pathlib import Path
+
+LOCAL_DB_PATH = Path(__file__).resolve().parent.parent / "thermos.db"
+DB_PATH = Path(os.getenv("SQLITE_DB_PATH", str(LOCAL_DB_PATH)))
 SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
